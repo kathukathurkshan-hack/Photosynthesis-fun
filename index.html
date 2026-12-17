@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photosynthesis Fun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: "Fredoka", sans-serif;
+        background-color: #f0fdf4;
+        color: #14532d;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+      }
+
+      .card {
+        max-width: 600px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 2px solid #86efac;
+        border-radius: 16px;
+        padding: 1.5rem;
+      }
+
+      .card p {
+        font-family: "Fredoka", sans-serif;
+        line-height: 1.6;
+        margin-top: 0;
+      }
+
+      .link-wrap {
+        margin: 1rem 0 0;
+      }
+
+      .fredoka-link-box {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-width: 260px;
+        max-width: 100%;
+        padding: 14px 20px;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        font-size: 1.05rem;
+        color: #14532d;
+        background-color: #f0fdf4;
+        border: 2px solid #86efac;
+        border-radius: 14px;
+        text-decoration: none;
+        box-shadow: 0 4px 10px rgba(20, 83, 45, 0.08);
+        transition: transform 0.25s ease, background-color 0.25s ease,
+          border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+      }
+
+      .fredoka-link-box:hover {
+        transform: translateY(-3px);
+        background-color: #dcfce7;
+        border-color: #16a34a;
+        color: #052e16;
+        box-shadow: 0 10px 20px rgba(22, 163, 74, 0.18);
+      }
+
+      .fredoka-link-box__text {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        text-align: left;
+      }
+
+      .fredoka-link-box__arrow {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: #15803d;
+        transition: transform 0.25s ease;
+      }
+
+      .fredoka-link-box:hover .fredoka-link-box__arrow {
+        transform: translateX(5px);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Do you know what's happening inside the leaves?</h1>
+    <div class="card">
+      <p>
+        Leaves act like tiny green factories🏭! Using sunlight🌞, water💧, and carbon
+        dioxide🍃, chloroplasts🍀 make food🍴(glucose) and release oxygen🌬️.
+      </p>
+      <p class="link-wrap">
+        <a href="thaakam.html" class="fredoka-link-box">
+          <span class="fredoka-link-box__text">Learn about the Reactions</span>
+          <span class="fredoka-link-box__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </p>
+      <p class="link-wrap">
+        <a href="game.html" class="fredoka-link-box">
+          <span class="fredoka-link-box__text">Play Photosynthesis Game</span>
+          <span class="fredoka-link-box__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </p>
+    </div>
+  </body>
+</html>
