@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photosynthesis Fun – Playable Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Fredoka", sans-serif;
+        background-color: #f0fdf4;
+        color: #14532d;
+        text-align: center;
+        padding: 1.5rem 1rem 3rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+        margin: 0 0 0.5rem;
+      }
+
+      .subtitle {
+        color: #166534;
+        margin: 0 0 1.25rem;
+      }
+
+      /* Navigation */
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .nav-btn {
+        font-family: "Fredoka", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        padding: 0.65rem 1.25rem;
+        border-radius: 12px;
+        border: 2px solid #22c55e;
+        background-color: #dcfce7;
+        color: #14532d;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .nav-btn:hover,
+      .nav-btn.active {
+        background-color: #22c55e;
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+
+      .mute-btn {
+        border-color: #86efac;
+        background-color: #ffffff;
+      }
+
+      /* Cards & Views */
+      .view {
+        display: none;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .view.active {
+        display: block;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 2px solid #86efac;
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+        text-align: left;
+      }
+
+      .card.center {
+        text-align: center;
+      }
+
+      .card h2 {
+        margin-top: 0;
+        color: #15803d;
+        font-size: 1.35rem;
+      }
+
+      /* Equation Bar */
+      .equation-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        background: #dcfce7;
+        border-radius: 12px;
+        padding: 0.85rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+
+      .eq-item {
+        padding: 0.3rem 0.65rem;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #86efac;
+        border: 2px dashed #86efac;
+        transition: all 0.3s;
+      }
+
+      .eq-item.lit {
+        background: #22c55e;
+        color: #ffffff;
+        border-style: solid;
+        border-color: #15803d;
+      }
+
+      /* Game Arena */
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .stat-pill {
+        background: #f0fdf4;
+        border: 2px solid #86efac;
+        border-radius: 999px;
+        padding: 0.35rem 0.9rem;
+        font-size: 0.95rem;
+      }
+
+      .arena {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(180deg, #bbf7d0 0%, #86efac 100%);
+        border: 3px solid #16a34a;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 1rem;
+        user-select: none;
+      }
+
+      .token {
+        position: absolute;
+        font-size: 2rem;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        padding: 0.25rem;
+        transition: transform 0.1s;
+        animation: float 2.4s ease-in-out infinite;
+      }
+
+      .token:hover {
+        transform: scale(1.25);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      .stage-banner {
+        font-weight: 700;
+        color: #15803d;
+        margin-bottom: 0.75rem;
+        font-size: 1.1rem;
+      }
+
+      .action-btn {
+        font-family: "Fredoka", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        padding: 0.75rem 1.5rem;
+        border-radius: 12px;
+        border: 2px solid #15803d;
+        background-color: #16a34a;
+        color: #ffffff;
+        cursor: pointer;
+        transition: transform 0.15s, background-color 0.2s;
+      }
+
+      .action-btn:hover {
+        background-color: #15803d;
+        transform: translateY(-2px);
+      }
+
+      /* Quiz */
+      .quiz-option {
+        display: block;
+        width: 100%;
+        text-align: left;
+        font-family: "Fredoka", sans-serif;
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+        margin-top: 0.6rem;
+        border-radius: 12px;
+        border: 2px solid #86efac;
+        background: #f0fdf4;
+        color: #14532d;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .quiz-option:hover:not(:disabled) {
+        background: #dcfce7;
+        border-color: #22c55e;
+      }
+
+      .quiz-option.correct {
+        background: #22c55e;
+        color: #ffffff;
+        border-color: #15803d;
+      }
+
+      .quiz-option.wrong {
+        background: #fee2e2;
+        color: #991b1b;
+        border-color: #ef4444;
+      }
+
+      .feedback {
+        margin-top: 1rem;
+        font-weight: 700;
+        min-height: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Do you know what's happening inside the leaves?</h1>
+    <p class="subtitle">
+      Play the Leaf Factory game, explore the Thaakam (தாக்கம்), and take the quiz!
+    </p>
+
+    <div class="nav">
+      <button class="nav-btn active" onclick="showView('game', this)">
+        🎮 Leaf Factory Game
+      </button>
+      <button class="nav-btn" onclick="showView('thaakam', this)">
+        🧪 Reactions (Thaakam)
+      </button>
+      <button class="nav-btn" onclick="showView('quiz', this)">
+        ❓ Thaakam Quiz
+      </button>
+      <button class="nav-btn mute-btn" id="muteBtn" onclick="toggleMute()">
+        🔊 Sound: On
+      </button>
+    </div>
+
+    <!-- VIEW 1: GAME -->
+    <div id="view-game" class="view active">
+      <div class="card center">
+        <p style="margin-top: 0">
+          Leaves act like tiny green factories🏭! Click the floating ingredients
+          to complete both stages of photosynthesis.
+        </p>
+
+        <div class="equation-bar">
+          <span class="eq-item" id="eq-sun">🌞 Light</span>
+          <span>+</span>
+          <span class="eq-item" id="eq-water">💧 H<sub>2</sub>O</span>
+          <span>+</span>
+          <span class="eq-item" id="eq-co2">🍃 CO<sub>2</sub></span>
+          <span>&rarr;</span>
+          <span class="eq-item" id="eq-glucose">🍴 Glucose</span>
+          <span>+</span>
+          <span class="eq-item" id="eq-o2">🌬️ O<sub>2</sub></span>
+        </div>
+
+        <div class="stage-banner" id="stageBanner">
+          Press "Start Game" to begin Stage 1: Light Reaction (ஒளித் தாக்கம்)
+        </div>
+
+        <div class="stats">
+          <span class="stat-pill">🌞 Sunlight: <span id="sunCount">0</span>/3</span>
+          <span class="stat-pill">💧 Water: <span id="waterCount">0</span>/3</span>
+          <span class="stat-pill">🍃 CO<sub>2</sub>: <span id="co2Count">0</span>/3</span>
+          <span class="stat-pill">⭐ Score: <span id="scoreCount">0</span></span>
+        </div>
+
+        <div class="arena" id="arena"></div>
+
+        <button class="action-btn" id="startBtn" onclick="startGame()">
+          ▶️ Start Game
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 2: THAAKAM -->
+    <div id="view-thaakam" class="view">
+      <div class="card">
+        <h2>Overall Reaction</h2>
+        <p>
+          Inside the chloroplasts, plants combine carbon dioxide and water using
+          sunlight energy to produce glucose and release oxygen.
+        </p>
+        <div class="equation-bar">
+          6CO<sub>2</sub> + 6H<sub>2</sub>O &rarr; (Sunlight / Chlorophyll)
+          C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>1. Light-Dependent Reaction (ஒளித் தாக்கம்)</h2>
+        <ul>
+          <li>
+            <strong>Where it happens:</strong> Thylakoid membranes of the
+            chloroplast.
+          </li>
+          <li>
+            <strong>What happens:</strong> Chlorophyll absorbs sunlight and splits
+            water (H<sub>2</sub>O) into hydrogen and oxygen (O<sub>2</sub>).
+          </li>
+          <li>
+            <strong>Result:</strong> Oxygen is released into the air, and energy
+            carriers (ATP and NADPH) are made.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Light-Independent / Dark Reaction (இருள் தாக்கம்)</h2>
+        <ul>
+          <li>
+            <strong>Where it happens:</strong> Stroma of the chloroplast.
+          </li>
+          <li>
+            <strong>What happens:</strong> Carbon dioxide (CO<sub>2</sub>) is
+            combined with hydrogen using ATP and NADPH from the light reaction.
+          </li>
+          <li>
+            <strong>Result:</strong> Glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)
+            is formed as food for the plant.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- VIEW 3: QUIZ -->
+    <div id="view-quiz" class="view">
+      <div class="card center">
+        <h2 id="quizQuestion">Question will appear here</h2>
+        <div id="quizOptions"></div>
+        <div class="feedback" id="quizFeedback"></div>
+        <p style="margin-top: 1rem; font-weight: 700">
+          Quiz Score: <span id="quizScore">0</span> / <span id="quizTotal">0</span>
+        </p>
+        <button
+          class="action-btn"
+          id="nextQuizBtn"
+          style="display: none; margin-top: 0.5rem"
+          onclick="nextQuestion()"
+        >
+          Next Question &rarr;
+        </button>
+      </div>
+    </div>
+
+    <script>
+      /* --- Sound Effects (Web Audio API) --- */
+      let audioCtx = null;
+      let isMuted = false;
+
+      function playTone(freq, duration, type = "sine") {
+        if (isMuted) return;
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+          0.001,
+          audioCtx.currentTime + duration
+        );
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      }
+
+      function toggleMute() {
+        isMuted = !isMuted;
+        document.getElementById("muteBtn").textContent = isMuted
+          ? "🔇 Sound: Off"
+          : "🔊 Sound: On";
+      }
+
+      /* --- Navigation --- */
+      function showView(viewName, btn) {
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        document.querySelectorAll(".nav-btn").forEach((b) => {
+          if (b.id !== "muteBtn") b.classList.remove("active");
+        });
+        document.getElementById("view-" + viewName).classList.add("active");
+        btn.classList.add("active");
+        if (viewName === "quiz" && currentQ === 0 && !quizStarted) {
+          loadQuestion();
+        }
+      }
+
+      /* --- Leaf Factory Mini-Game --- */
+      let stage = 0; // 0 = idle, 1 = light reaction, 2 = dark reaction, 3 = done
+      let sun = 0,
+        water = 0,
+        co2 = 0,
+        score = 0;
+      let spawnTimer = null;
+
+      const arena = document.getElementById("arena");
+      const banner = document.getElementById("stageBanner");
+
+      function updateUI() {
+        document.getElementById("sunCount").textContent = sun;
+        document.getElementById("waterCount").textContent = water;
+        document.getElementById("co2Count").textContent = co2;
+        document.getElementById("scoreCount").textContent = score;
+
+        document.getElementById("eq-sun").classList.toggle("lit", sun >= 3);
+        document.getElementById("eq-water").classList.toggle("lit", water >= 3);
+        document.getElementById("eq-o2").classList.toggle("lit", stage >= 2);
+        document.getElementById("eq-co2").classList.toggle("lit", co2 >= 3);
+        document.getElementById("eq-glucose").classList.toggle("lit", stage === 3);
+      }
+
+      function startGame() {
+        clearInterval(spawnTimer);
+        arena.innerHTML = "";
+        sun = 0;
+        water = 0;
+        co2 = 0;
+        score = 0;
+        stage = 1;
+        document.getElementById("startBtn").textContent = "🔄 Restart Game";
+        banner.textContent =
+          "Stage 1: Light Reaction (ஒளித் தாக்கம்) — Collect 3 🌞 and 3 💧!";
+        updateUI();
+        spawnTimer = setInterval(spawnToken, 750);
+      }
+
+      function spawnToken() {
+        if (stage === 0 || stage === 3) return;
+        const pool = stage === 1 ? ["🌞", "💧", "☁️"] : ["🍃", "💨"];
+        const emoji = pool[Math.floor(Math.random() * pool.length)];
+
+        const btn = document.createElement("button");
+        btn.className = "token";
+        btn.textContent = emoji;
+
+        const maxX = Math.max(20, arena.clientWidth - 60);
+        const maxY = Math.max(20, arena.clientHeight - 60);
+        btn.style.left = Math.random() * maxX + "px";
+        btn.style.top = Math.random() * maxY + "px";
+
+        btn.onclick = () => {
+          if (emoji === "🌞" && sun < 3) {
+            sun++;
+            score += 10;
+            playTone(580, 0.12);
+          } else if (emoji === "💧" && water < 3) {
+            water++;
+            score += 10;
+            playTone(460, 0.12);
+          } else if (emoji === "🍃" && co2 < 3) {
+            co2++;
+            score += 15;
+            playTone(640, 0.15);
+          } else {
+            playTone(220, 0.12, "sawtooth");
+          }
+
+          btn.remove();
+
+          if (stage === 1 && sun >= 3 && water >= 3) {
+            stage = 2;
+            playTone(740, 0.25);
+            banner.textContent =
+              "🌬️ Oxygen released! Stage 2: Dark Reaction (இருள் தாக்கம்) — Collect 3 🍃 CO₂!";
+            arena.innerHTML = "";
+          } else if (stage === 2 && co2 >= 3) {
+            stage = 3;
+            clearInterval(spawnTimer);
+            arena.innerHTML =
+              "<div style='padding-top:110px;font-size:1.5rem;font-weight:700;'>🎉 Glucose (🍴) Made! Photosynthesis Complete!</div>";
+            banner.textContent =
+              "Awesome job! Try the Thaakam Quiz next to test what you learned.";
+            playTone(880, 0.35);
+          }
+
+          updateUI();
+        };
+
+        arena.appendChild(btn);
+        setTimeout(() => {
+          if (btn.parentNode) btn.remove();
+        }, 2200);
+      }
+
+      /* --- Quiz Logic --- */
+      const questions = [
+        {
+          q: "Where does the Light-Dependent Reaction (ஒளித் தாக்கம்) happen?",
+          options: [
+            "Thylakoid membranes",
+            "Stroma",
+            "Root hairs",
+            "Stem bark",
+          ],
+          answer: 0,
+        },
+        {
+          q: "Which gas is released during the Light Reaction?",
+          options: ["Carbon dioxide", "Nitrogen", "Oxygen (O₂)", "Methane"],
+          answer: 2,
+        },
+        {
+          q: "Where does the Dark Reaction (இருள் தாக்கம்) take place?",
+          options: ["Nucleus", "Stroma of chloroplast", "Leaf veins", "Cell wall"],
+          answer: 1,
+        },
+        {
+          q: "What food molecule is formed at the end of photosynthesis?",
+          options: ["Water", "Glucose (C₆H₁₂O₆)", "Salt", "Oxygen"],
+          answer: 1,
+        },
+      ];
+
+      let currentQ = 0;
+      let quizScore = 0;
+      let quizStarted = false;
+
+      function loadQuestion() {
+        quizStarted = true;
+        const q = questions[currentQ];
+        document.getElementById("quizQuestion").textContent = q.q;
+        document.getElementById("quizFeedback").textContent = "";
+        document.getElementById("nextQuizBtn").style.display = "none";
+        document.getElementById("quizTotal").textContent = questions.length;
+
+        const container = document.getElementById("quizOptions");
+        container.innerHTML = "";
+
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.className = "quiz-option";
+          btn.textContent = opt;
+          btn.onclick = () => checkAnswer(i, btn);
+          container.appendChild(btn);
+        });
+      }
+
+      function checkAnswer(selected, clickedBtn) {
+        const q = questions[currentQ];
+        const buttons = document.querySelectorAll(".quiz-option");
+        buttons.forEach((b) => (b.disabled = true));
+
+        if (selected === q.answer) {
+          clickedBtn.classList.add("correct");
+          document.getElementById("quizFeedback").textContent = "✅ Correct!";
+          quizScore++;
+          document.getElementById("quizScore").textContent = quizScore;
+          playTone(720, 0.2);
+        } else {
+          clickedBtn.classList.add("wrong");
+          buttons[q.answer].classList.add("correct");
+          document.getElementById("quizFeedback").textContent =
+            "❌ Not quite! The right answer is highlighted.";
+          playTone(220, 0.2, "sawtooth");
+        }
+
+        const nextBtn = document.getElementById("nextQuizBtn");
+        nextBtn.style.display = "inline-block";
+        nextBtn.textContent =
+          currentQ < questions.length - 1 ? "Next Question →" : "🔄 Play Quiz Again";
+      }
+
+      function nextQuestion() {
+        if (currentQ < questions.length - 1) {
+          currentQ++;
+        } else {
+          currentQ = 0;
+          quizScore = 0;
+          document.getElementById("quizScore").textContent = 0;
+        }
+        loadQuestion();
+      }
+    </script>
+  </body>
+  </html>
